@@ -1,9 +1,37 @@
-package main.java.pe.edu.uni.demospringproductor;
+package pe.edu.uni.demospringproductor;
+
+import org.springframework.web.bind.annotation.RestController;
+
+import tools.jackson.databind.ObjectMapper;
+
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jms.core.JmsTemplate;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController
 public class ControllerPost {
+    @Autowired 
+    JmsTemplate jmsTemplate;
+/*
+    @PostMapping("/enviar")
+    public Map<String, Object> postMethodName(@RequestBody Map<String, Object> entity) {
+        ObjectMapper om = new ObjectMapper();
+        String json = om.writeValueAsString(entity);
+        jmsTemplate.convertAndSend("cola.demo", json);
+        System.out.println(">>> Mensaje enviado correctamente a MQ");
+        return entity;
+    }*/
 
-        @PostMapping("/enviar")
-        públic Map
+    @PostMapping("/enviar-curso")
+    public Map<String, Object> enviarCurso(@RequestBody Map<String, Object> entity) {
+        ObjectMapper om = new ObjectMapper();
+        String json = om.writeValueAsString(entity);
+        jmsTemplate.convertAndSend("demojtf", json);
+        System.out.println(">>> Curso enviado a demojtf: " + json);
+        return entity;
+    }
 }
