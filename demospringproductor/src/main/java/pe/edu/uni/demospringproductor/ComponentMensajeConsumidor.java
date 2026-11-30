@@ -16,13 +16,13 @@ public class ComponentMensajeConsumidor {
     public ComponentMensajeConsumidor(ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
     }
-
+/*
     @JmsListener(destination = "cola.demo")
     public void recibirMensaje(String mensaje) {
         System.out.println("Mensaje recibido: " + mensaje);
         Map<String, Object> map = objectMapper.readValue(mensaje, new TypeReference<>() {});
         System.out.println("Recibido: " + map);
-    }
+    }*/
 
     @JmsListener(destination = "demojtf")
     public void recibirCurso(String mensaje) {
